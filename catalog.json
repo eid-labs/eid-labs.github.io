@@ -1,0 +1,136 @@
+{
+  "apps": [
+    {
+      "package": "com.Eid.video",
+      "name": "فيديو",
+      "versionCode": 7,
+      "versionName": "3.4",
+      "url": "downloads/com.Eid.video-3.4.apk",
+      "size": 7769269,
+      "sha256": "a44f13646a3dae24c17da53cb26769c992daf8187e6ddcbfc1e8fa975408ce5e",
+      "changelog": "",
+      "minSdk": 24
+    },
+    {
+      "package": "com.Eid.books",
+      "name": "كتبي",
+      "versionCode": 5,
+      "versionName": "2.3",
+      "url": "downloads/com.Eid.books-2.3.apk",
+      "size": 13441547,
+      "sha256": "abdfde952c6704a8dd182d6fb5113e8ecc17b5f196049b6c95d255e32d4c0837",
+      "changelog": "",
+      "minSdk": 24
+    },
+    {
+      "package": "com.Eid.radio",
+      "name": "راديو",
+      "versionCode": 90,
+      "versionName": "6.8.4",
+      "url": "downloads/com.Eid.radio-6.8.4.apk",
+      "size": 376735,
+      "sha256": "ae51dd883d3dfd45d9250ab62b3a30757db340528e36e11d3e2ba05176fe75ed",
+      "changelog": "",
+      "minSdk": 29
+    },
+    {
+      "package": "com.Eid.podcast",
+      "name": "بودكاست",
+      "versionCode": 28,
+      "versionName": "2.8",
+      "url": "downloads/com.Eid.podcast-2.8.apk",
+      "size": 393274,
+      "sha256": "d053cff332773c67b15bffe49d8dfd385c1ae5d389bb2e3da66ce2f91a279bb7",
+      "changelog": "",
+      "minSdk": 29
+    },
+    {
+      "package": "com.Eid.notes",
+      "name": "ملاحظاتي",
+      "versionCode": 22,
+      "versionName": "4.9",
+      "url": "downloads/com.Eid.notes-4.9.apk",
+      "size": 1488738,
+      "sha256": "f2d3749a435a540caec12099749eae97004425fa813e33ec314fbb9609343c28",
+      "changelog": "",
+      "minSdk": 24
+    },
+    {
+      "package": "com.Eid.charging",
+      "name": "الشاحن",
+      "versionCode": 25,
+      "versionName": "3.4",
+      "url": "downloads/com.Eid.charging-3.4.apk",
+      "size": 111381,
+      "sha256": "a4f31d9dcfa0fcfba9e498c335f405bca14a26b970b46949dff2bf61867fc124",
+      "changelog": "",
+      "minSdk": 31
+    },
+    {
+      "package": "com.Eid.files",
+      "name": "ملفاتي",
+      "versionCode": 32,
+      "versionName": "4.3",
+      "url": "downloads/com.Eid.files-4.3.apk",
+      "size": 8799845,
+      "sha256": "a044c0adfb1f701554195e945688c568fe01e78b85d3fd094961aee26a7ff2bf",
+      "changelog": "",
+      "minSdk": 26
+    },
+    {
+      "package": "com.Eid.launcher",
+      "name": "ساحة",
+      "versionCode": 5,
+      "versionName": "1.9",
+      "url": "downloads/com.Eid.launcher-1.9.apk",
+      "size": 135658,
+      "sha256": "d8d8aafd0af998ccddc8f80a0ee9938f2ad8f4ce2e4216f31f1f582338782c77",
+      "changelog": "",
+      "minSdk": 26
+    },
+    {
+      "package": "com.Eid.installer",
+      "name": "المثبت",
+      "versionCode": 58,
+      "versionName": "8.0",
+      "url": "downloads/com.Eid.installer-8.0.apk",
+      "size": 400585,
+      "sha256": "53dd0e9766c8d4c18eb29c2effa34dbea32dc239de9bbad66d10fde8d748dec1",
+      "changelog": "",
+      "minSdk": 29
+    },
+    {
+      "package": "com.Eid.mishghali",
+      "name": "مشغالي",
+      "versionCode": 48,
+      "versionName": "1.44",
+      "url": "downloads/com.Eid.mishghali-1.44.apk",
+      "size": 646876,
+      "sha256": "c221f26988f49dad2818ba099e41a9e456d76cc2f77cd0444e9896ecca98f05a",
+      "changelog": "",
+      "minSdk": 24
+    },
+    {
+      "package": "com.Eid.downloader",
+      "name": "تحميل",
+      "versionCode": 18,
+      "versionName": "1.1",
+      "url": "downloads/com.Eid.downloader-1.1.apk",
+      "size": 0,
+      "sha256": "",
+      "changelog": "",
+      "minSdk": 0
+    },
+    {
+      "package": "com.Eid.mail",
+      "name": "بريدي",
+      "versionCode": 1,
+      "versionName": "1",
+      "url": "downloads/com.Eid.mail-1.apk",
+      "size": 74646,
+      "sha256": "fcce4ddc92d0b2a24eb539a1a0a16b0e6a863a26a6c9acd4cd0785b407fff352",
+      "changelog": "",
+      "minSdk": 24
+    }
+  ]
+}

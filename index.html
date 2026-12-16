@@ -1,0 +1,281 @@
+<!doctype html>
+<html dir="rtl" lang="ar" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eid Labs — تطبيقات أندرويد</title>
+<meta name="description" content="تطبيقات أندرويد بتتبني واحدة واحدة: فيديو، كتبي، راديو، بودكاست، ملاحظاتي، الشاحن، ملفاتي، ساحة، المثبت، مشغالي، تحميل، بريدي.">
+<link rel="canonical" href="https://eid-labs.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eid Labs">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Eid Labs — تطبيقات أندرويد">
+<meta property="og:description" content="تطبيقات أندرويد بتتبني واحدة واحدة: فيديو، كتبي، راديو، بودكاست، ملاحظاتي، الشاحن، ملفاتي، ساحة، المثبت، مشغالي، تحميل، بريدي.">
+<meta property="og:url" content="https://eid-labs.github.io/">
+<meta property="og:image" content="https://eid-labs.github.io/img/og/site.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Eid Labs — تطبيقات أندرويد">
+<meta name="twitter:description" content="تطبيقات أندرويد بتتبني واحدة واحدة: فيديو، كتبي، راديو، بودكاست، ملاحظاتي، الشاحن، ملفاتي، ساحة، المثبت، مشغالي، تحميل، بريدي.">
+<meta name="twitter:image" content="https://eid-labs.github.io/img/og/site.jpg">
+<meta name="theme-color" content="#f7f8f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315803d'/%3E%3Ctext x='16' y='22' font-family='system-ui' font-size='17' font-weight='700' fill='%23fff' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f7f6; --card:#ffffff; --text:#0f1613; --muted:#5c6862;
+  --line:#e2e7e3; --line-strong:#d3dbd5;
+  --accent:#15803d; --accent-ink:#ffffff; --accent-soft:#e7f4ec; --accent-line:#bfe3cd;
+  --shadow:0 1px 2px rgba(16,24,20,.04), 0 8px 24px -12px rgba(16,24,20,.18);
+  --radius:16px;
+}
+html[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#0a0f0c; --card:#111815; --text:#edf2ee; --muted:#9aa8a1;
+  --line:#1f2a24; --line-strong:#2b3a32;
+  --accent:#34d399; --accent-ink:#04170d; --accent-soft:rgba(52,211,153,.12); --accent-line:rgba(52,211,153,.28);
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+}
+@media (prefers-color-scheme:dark){
+  html[data-theme=auto]{
+    color-scheme:dark;
+    --bg:#0a0f0c; --card:#111815; --text:#edf2ee; --muted:#9aa8a1;
+    --line:#1f2a24; --line-strong:#2b3a32;
+    --accent:#34d399; --accent-ink:#04170d; --accent-soft:rgba(52,211,153,.12); --accent-line:rgba(52,211,153,.28);
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 420px at 50% -180px, var(--accent-soft), transparent 70%);
+  background-repeat:no-repeat;
+}
+a{color:inherit}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:20px}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{text-decoration:none;display:inline-flex;align-items:center;gap:9px}
+.mark{width:27px;height:27px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:14px;font-weight:800;line-height:1;letter-spacing:0}
+.wm{font-weight:800;font-size:16.5px;letter-spacing:-.01em;white-space:nowrap}
+.wm b{color:var(--accent);font-weight:800}
+.ctrl{display:flex;gap:8px}
+.btn-ic{
+  appearance:none;border:1px solid var(--line-strong);background:var(--card);color:var(--text);
+  height:36px;min-width:36px;padding:0 10px;border-radius:11px;font:inherit;font-size:13px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;
+  transition:border-color .15s,background .15s,transform .15s;
+}
+.btn-ic:hover{border-color:var(--accent);color:var(--accent)}
+.btn-ic:active{transform:scale(.97)}
+.btn-ic svg{width:17px;height:17px}
+.hero{padding:46px 0 26px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);padding:4px 10px;border-radius:999px;margin-bottom:16px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
+h1{margin:0;font-size:clamp(28px,6.4vw,46px);line-height:1.24;font-weight:800;letter-spacing:-.01em;max-width:22ch}
+h1 em{font-style:normal;color:var(--accent)}
+.nw{white-space:nowrap}
+.lede{margin:14px 0 0;color:var(--muted);font-size:15.5px;max-width:52ch}
+.sec{margin-top:34px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.sec-head h2{margin:0;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sec-head .n{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:540px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}}
+@media (min-width:820px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1080px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{
+  position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:15px;display:flex;flex-direction:column;gap:10px;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.card:hover{transform:translateY(-2px);border-color:var(--accent-line);box-shadow:var(--shadow)}
+.card:focus-within{border-color:var(--accent)}
+.card-top{display:flex;align-items:center;gap:11px;min-width:0}
+.ic{flex:0 0 auto;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line)}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.titles{min-width:0}
+.card h3{margin:0;font-size:16px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kind{margin:1px 0 0;font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.desc{margin:0;font-size:13.5px;line-height:1.55;color:var(--muted);flex:1}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pill{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:1px 7px;font-weight:600}
+.na{opacity:.55;font-weight:600}
+.actions{display:flex;gap:8px;margin-top:2px}
+.dl{
+  flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:38px;border-radius:11px;background:var(--accent);color:var(--accent-ink);
+  font-size:13.5px;font-weight:700;text-decoration:none;border:1px solid transparent;
+  transition:filter .15s,transform .12s;
+}
+.dl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dl:hover{filter:brightness(1.06)}
+.dl:active{transform:scale(.99)}
+.dl[aria-disabled=true]{background:transparent;color:var(--muted);border:1px dashed var(--line-strong);pointer-events:none}
+.more{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:38px;padding:0 13px;border-radius:11px;border:1px solid var(--line-strong);color:var(--muted);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;transition:border-color .15s,color .15s}
+.more:hover{border-color:var(--accent);color:var(--accent)}
+.more svg{width:14px;height:14px;transform:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h3 a{text-decoration:none;color:inherit}
+.card h3 a:hover{color:var(--accent)}
+footer{margin-top:40px;padding:22px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:1px}
+footer a:hover{color:var(--accent);border-color:var(--accent)}
+.skip{position:absolute;inset-inline-start:-9999px}
+.skip:focus{inset-inline-start:12px;top:12px;z-index:50;background:var(--card);padding:8px 12px;border-radius:10px;border:1px solid var(--accent)}
+[dir=rtl] .more svg{transform:scaleX(-1)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.bar{position:static}.dl{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#apps">تخطَّ إلى التطبيقات</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Eid Labs" dir="ltr"><span class="mark" aria-hidden="true">E</span><span class="wm">Eid <b>Labs</b></span></a>
+    <div class="ctrl">
+      <button class="btn-ic" id="lang" type="button" aria-label="Switch language">EN</button>
+      <button class="btn-ic" id="theme" type="button" aria-label="Theme">
+        <span id="theme-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="top">
+  <section class="hero">
+    <span class="eyebrow"><i></i><span data-i18n="badge">تطبيقات أندرويد</span></span>
+    <h1 data-i18n-html="h1">تطبيقات <em>أندرويد</em> بتتبني <span class="nw">واحدة واحدة</span>.</h1>
+    <p class="lede" data-i18n="lede">مشروع شخصي، كل تطبيق بيبدأ من فكرة وبيتظبط بالاستخدام والملاحظات، وبيتحدّث باستمرار.</p>
+  </section>
+  <section class="sec" id="apps">
+    <div class="sec-head">
+      <h2 data-i18n="appsTitle">التطبيقات</h2>
+      <span class="n" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <footer>
+    <span id="foot-brand">Eid Labs · ٢٠٢٦</span>
+    <span><a href="catalog.json" target="_blank" rel="noopener">catalog.json</a></span>
+  </footer>
+</main>
+<script>
+/* ---------- data ---------- */
+const ICO={
+radio:'<circle cx="12" cy="12" r="1.8"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.2 5.2a9.6 9.6 0 0 0 0 13.6M18.8 5.2a9.6 9.6 0 0 1 0 13.6"/>',
+podcast:'<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M9 21.5h6"/>',
+notes:'<path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/>',
+charge:'<path d="M13 2.5 5 13.5h6l-1 8L19 10h-6z"/>',
+files:'<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.7l2 2.2H18.5A2.5 2.5 0 0 1 21 9.7v8.8A2.5 2.5 0 0 1 18.5 21h-13A2.5 2.5 0 0 1 3 18.5z"/>',
+launcher:'<rect x="3.5" y="3.5" width="7" height="7" rx="2.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2.2"/>',
+installer:'<path d="M12 2.8v9.4m0 0 3.8-3.8M12 12.2 8.2 8.4"/><path d="M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15"/>',
+music:'<circle cx="6.8" cy="18" r="2.6"/><circle cx="17.6" cy="15.6" r="2.6"/><path d="M9.4 18V7.2l10.8-2.2v10.6"/>',
+download:'<path d="M12 3v11.4m0 0 4.2-4.2M12 14.4 7.8 10.2"/><path d="M4 16.5v3A2.5 2.5 0 0 0 6.5 22h11a2.5 2.5 0 0 0 2.5-2.5v-3"/>',
+books:'<path d="M12 6.6C10.4 5 8.3 4.4 5.8 4.4v13.2c2.5 0 4.6.6 6.2 2.2 1.6-1.6 3.7-2.2 6.2-2.2V4.4c-2.5 0-4.6.6-6.2 2.2z"/><path d="M12 6.6v13.2"/>',
+mail:'<rect x="3" y="5.2" width="18" height="13.6" rx="3"/><path d="m4.4 7.6 6.9 4.8a1.7 1.7 0 0 0 1.4 0l6.9-4.8"/>',
+video:'<rect x="3" y="5" width="18" height="14" rx="3.2"/><path d="M10.4 9.4v5.2l4.6-2.6z"/>'};
+
+const APPS=[
+ {p:'com.Eid.video',s:'video',n:'فيديو',k:['فيديو','Video'],d:['مشغّل فيديو بمكتبة ومصغّرات، ترجمة عربية، وتذكّر موضع الوقوف.','Video player with a library, thumbnails, Arabic subtitles, and resume.'],i:'video',v:'3.1'},
+ {p:'com.Eid.books',s:'books',n:'كتبي',k:['كتب','Books'],d:['قارئ EPUB وPDF وCBZ بأربع أوضاع قراءة ورف بعلامات.','EPUB, PDF and CBZ reader with four reading modes and a marked shelf.'],i:'books',v:'2.1'},
+ {p:'com.Eid.radio',s:'radio',n:'راديو',k:['راديو','Radio'],d:['إذاعات مصر والعالم في قايمة واحدة، تسجيل مباشر ومؤقّت نوم.','Egyptian and world radio in one list, live recording and a sleep timer.'],i:'radio',v:'6.8.4'},
+ {p:'com.Eid.podcast',s:'podcast',n:'بودكاست',k:['بودكاست','Podcasts'],d:['برامج وحلقات عربية، تحميل أوفلاين ومتابعة من حيث وقفت.','Arabic shows and episodes, offline downloads, resume where you stopped.'],i:'podcast',v:'2.4'},
+ {p:'com.Eid.notes',s:'notes',n:'ملاحظاتي',k:['ملاحظات','Notes'],d:['ملاحظات سريعة، بحث فوري، ودرج بيمشي مع اتجاه اللغة.','Fast notes, instant search, and a drawer that follows the language direction.'],i:'notes',v:'4.9'},
+ {p:'com.Eid.charging',s:'charging',n:'الشاحن',k:['بطارية','Battery'],d:['متابعة الشحن وسرعته وحرارة البطارية لحظة بلحظة.','Charge speed, temperature and battery health, live.'],i:'charge',v:'3.4'},
+ {p:'com.Eid.files',s:'files',n:'ملفاتي',k:['ملفات','Files'],d:['مدير ملفات بشجرة حقيقية، مفضلة، ضغط zip، ونقل واي فاي.','File manager with a real tree, favourites, zip, and Wi-Fi transfer.'],i:'files',v:'4.2'},
+ {p:'com.Eid.launcher',s:'launcher',n:'ساحة',k:['لانشر','Launcher'],d:['لانشر عربي بشبكة تطبيقات وصفحات تقدر تزوّدها وترتّبها.','Arabic launcher with an app grid and pages you can add and arrange.'],i:'launcher',v:'1.9'},
+ {p:'com.Eid.installer',s:'installer',n:'المثبت',k:['تثبيت','Installer'],d:['يثبّت التحديثات بصمت عن طريق Shizuku، ويتأكد من التوقيع قبل التثبيت.','Silent installs through Shizuku, with a signature check before it installs.'],i:'installer',v:'8.0'},
+ {p:'com.Eid.mishghali',s:'mishghali',n:'مشغالي',k:['موسيقى','Music'],d:['مشغّل موسيقى بيقرا من مجلداتك، وقوايم تشغيل بتتحفظ.','Music player that reads your folders and keeps your playlists.'],i:'music',v:'1.40'},
+ {p:'com.Eid.downloader',s:'download',n:'تحميل',k:['تحميل','Downloader'],d:['ينزّل فيديو أو صوت من يوتيوب ومواقع تانية، وتختار الجودة.','Download video or audio from YouTube and other sites, in the quality you pick.'],i:'download',v:'1.1'},
+ {p:'com.Eid.mail',s:'mail',n:'بريدي',k:['بريد','Mail'],d:['قارئ بريد بيسحب رسايلك من أي حساب IMAP، بكاش محلي وتنبيه بالبريد الجديد.','Email reader that pulls your messages from any IMAP account, with a local cache and new mail alerts.'],i:'mail',v:'1.0'}
+];
+
+const I18N={
+ ar:{title:'Eid Labs — تطبيقات أندرويد',footer:'Eid Labs · ٢٠٢٦',badge:'تطبيقات أندرويد',
+   h1:'تطبيقات <em>أندرويد</em> بتتبني <span class="nw">واحدة واحدة</span>.',
+   lede:'مشروع شخصي، كل تطبيق بيبدأ من فكرة وبيتظبط بالاستخدام والملاحظات، وبيتحدّث باستمرار.',
+   appsTitle:'التطبيقات',count:'{n} تطبيق',download:'تحميل',details:'التفاصيل',soon:'قريبًا',noSize:'الحجم غير متاح',
+   theme:{auto:'زي النظام',light:'فاتح',dark:'غامق'}},
+ en:{title:'Eid Labs — Android apps',footer:'Eid Labs · 2026',badge:'Android apps',
+   h1:'<em>Android</em> apps, built one at a time.',
+   lede:'A personal project. Every app starts as an idea, then gets shaped by real use and feedback, and stays updated.',
+   appsTitle:'Apps',count:'{n} apps',download:'Download',details:'Details',soon:'Soon',noSize:'Size unavailable',
+   theme:{auto:'System',light:'Light',dark:'Dark'}}
+};
+const SAMPLE={'apps':APPS.map(a=>({package:a.p,name:a.n,versionName:a.v,versionCode:0,url:'',size:0,sha256:'',changelog:'',minSdk:0}))};
+/* ---------- state ---------- */
+const $=(s)=>document.querySelector(s);
+const store={
+  get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+};
+const qs=new URLSearchParams(location.search);
+const state={
+  lang:qs.get('lang')||store.get('eid-lang','ar'),
+  theme:qs.get('theme')||store.get('eid-theme','auto')
+};
+let CAT={};
+const TICON={
+ auto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor" stroke="none"/></svg>',
+ light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"/></svg>',
+ dark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.6 8.6 0 1 0 10.2 10.2z"/></svg>'
+};
+function indexCatalog(j){const m={};((j&&j.apps)||[]).forEach(a=>{if(a&&a.package)m[a.package]=a});return m}
+function fmtSize(b){if(!b||b<=0)return'';return b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB'}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function bdi(s){return String(s).replace(/([A-Za-z][A-Za-z0-9.+#\/\-]*)/g,'<bdi dir="ltr">$1</bdi>')}
+function card(a,t){
+  const c=CAT[a.p]||{}, ar=state.lang==='ar';
+  const ver=String(c.versionName||a.v||'').trim();
+  const size=fmtSize(c.size);
+  const url=String(c.url||'').trim();
+  const ready=/^(https?:|downloads\/|\/)/.test(url);
+  return '<article class="card">'
+   +'<div class="card-top"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">'+ICO[a.i]+'</svg></span>'
+   +'<div class="titles"><h3><a href="apps/'+a.s+'.html">'+esc(a.n)+'</a></h3>'+(a.k[ar?0:1]!==a.n?'<p class="kind">'+esc(a.k[ar?0:1])+'</p>':'')+'</div></div>'
+   +'<p class="desc">'+bdi(esc(a.d[ar?0:1]))+'</p>'
+   +'<div class="meta">'+(ver?'<span class="pill">v'+esc(ver)+'</span>':'')+(size?'<span>'+size+'</span>':'<span class="na" title="'+esc(t.noSize)+'">—</span>')+'</div>'
+   +'<div class="actions"><a class="dl" href="'+(ready?esc(url):'#')+'"'+(ready?'':' aria-disabled="true" tabindex="-1"')+'>'
+   +esc(ready?t.download:t.soon)+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 3.6-3.6M12 14 8.4 10.4"/><path d="M5 18h14"/></svg></a>'
+   +'<a class="more" href="apps/'+a.s+'.html">'+esc(t.details)+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>'
+   +'</article>';
+}
+function applyTheme(){
+  const root=document.documentElement;
+  root.dataset.theme=state.theme;
+  const dark=state.theme==='dark'||(state.theme==='auto'&&window.matchMedia('(prefers-color-scheme:dark)').matches);
+  const m=$('meta[name=theme-color]'); if(m)m.setAttribute('content',dark?'#0a0f0c':'#f6f7f6');
+  const t=I18N[state.lang], btn=$('#theme');
+  btn.innerHTML='<span aria-hidden="true">'+TICON[state.theme]+'</span>';
+  btn.setAttribute('aria-label',(state.lang==='ar'?'المظهر: ':'Theme: ')+t.theme[state.theme]);
+  btn.title=btn.getAttribute('aria-label');
+}
+function render(){
+  const t=I18N[state.lang], ar=state.lang==='ar';
+  document.documentElement.lang=state.lang;
+  document.documentElement.dir=ar?'rtl':'ltr';
+  document.title=t.title;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t[el.dataset.i18n]||''});
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{el.innerHTML=t[el.dataset.i18nHtml]||''});
+  $('#count').textContent=t.count.replace('{n}',APPS.length);
+  const fb=$('#foot-brand'); if(fb) fb.textContent=t.footer;
+  $('#grid').innerHTML=APPS.map(a=>card(a,t)).join('');
+  const lb=$('#lang'); lb.textContent=ar?'EN':'ع'; lb.setAttribute('aria-label',ar?'Switch to English':'التبديل للعربية');
+  applyTheme();
+}
+$('#lang').addEventListener('click',()=>{state.lang=state.lang==='ar'?'en':'ar';store.set('eid-lang',state.lang);render()});
+$('#theme').addEventListener('click',()=>{
+  const order=['auto','light','dark'];
+  state.theme=order[(order.indexOf(state.theme)+1)%order.length];
+  store.set('eid-theme',state.theme);applyTheme();
+});
+window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(state.theme==='auto')applyTheme()});
+CAT=indexCatalog(SAMPLE);
+render();
+fetch('catalog.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{CAT=indexCatalog(j);render()}).catch(()=>{});
+</script>
+</body>
+</html>

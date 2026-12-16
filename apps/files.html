@@ -1,0 +1,188 @@
+<!doctype html>
+<html dir="rtl" lang="ar" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ملفاتي — Eid Labs</title>
+<meta name="description" content="مدير ملفات بشجرة حقيقية، مفضلة وآخر الملفات، وضغط وفك zip.">
+<link rel="canonical" href="https://eid-labs.github.io/apps/files.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Eid Labs">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="ملفاتي — Eid Labs">
+<meta property="og:description" content="مدير ملفات بشجرة حقيقية، مفضلة وآخر الملفات، وضغط وفك zip.">
+<meta property="og:url" content="https://eid-labs.github.io/apps/files.html">
+<meta property="og:image" content="https://eid-labs.github.io/img/og/files.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ملفاتي — Eid Labs">
+<meta name="twitter:description" content="مدير ملفات بشجرة حقيقية، مفضلة وآخر الملفات، وضغط وفك zip.">
+<meta name="twitter:image" content="https://eid-labs.github.io/img/og/files.jpg">
+<meta name="theme-color" content="#f6f7f6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315803d'/%3E%3Ctext x='16' y='22' font-family='system-ui' font-size='17' font-weight='700' fill='%23fff' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--bg:#f6f7f6;--card:#fff;--text:#0f1613;--muted:#5c6862;--line:#e2e7e3;--line-strong:#d3dbd5;--accent:#15803d;--accent-ink:#fff;--accent-soft:#e7f4ec;--accent-line:#bfe3cd;--shadow:0 1px 2px rgba(16,24,20,.04),0 8px 24px -12px rgba(16,24,20,.18);--radius:16px}
+html[data-theme=dark]{color-scheme:dark;--bg:#0a0f0c;--card:#111815;--text:#edf2ee;--muted:#9aa8a1;--line:#1f2a24;--line-strong:#2b3a32;--accent:#34d399;--accent-ink:#04170d;--accent-soft:rgba(52,211,153,.12);--accent-line:rgba(52,211,153,.28);--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7)}
+@media (prefers-color-scheme:dark){html[data-theme=auto]{color-scheme:dark;--bg:#0a0f0c;--card:#111815;--text:#edf2ee;--muted:#9aa8a1;--line:#1f2a24;--line-strong:#2b3a32;--accent:#34d399;--accent-ink:#04170d;--accent-soft:rgba(52,211,153,.12);--accent-line:rgba(52,211,153,.28);--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;background-image:radial-gradient(1200px 420px at 50% -180px,var(--accent-soft),transparent 70%);background-repeat:no-repeat}
+a{color:inherit}
+.wrap{max-width:780px;margin-inline:auto;padding-inline:20px}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px;max-width:1080px}
+.brand{text-decoration:none;display:inline-flex;align-items:center;gap:9px}
+.mark{width:27px;height:27px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:14px;font-weight:800;line-height:1}
+.wm{font-weight:800;font-size:16.5px;letter-spacing:-.01em;white-space:nowrap}
+.wm b{color:var(--accent);font-weight:800}
+.ctrl{display:flex;gap:8px}
+.btn-ic{appearance:none;border:1px solid var(--line-strong);background:var(--card);color:var(--text);height:36px;min-width:36px;padding:0 10px;border-radius:11px;font:inherit;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:border-color .15s,color .15s,transform .12s}
+.btn-ic:hover{border-color:var(--accent);color:var(--accent)}
+.btn-ic svg{width:17px;height:17px}
+.back{display:inline-flex;align-items:center;gap:6px;margin:22px 0 0;color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600}
+.back:hover{color:var(--accent)}
+.back svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:14px;box-shadow:var(--shadow)}
+.hero{display:flex;gap:16px;align-items:flex-start;margin:0}
+.ic{flex:0 0 auto;width:62px;height:62px;border-radius:17px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line)}
+.ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+h1{margin:0;font-size:clamp(24px,5vw,34px);line-height:1.25;font-weight:800;letter-spacing:-.01em}
+.kind{margin:2px 0 0;font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.02em}
+.blurb{margin:16px 0 0;font-size:15.5px;color:var(--muted);max-width:60ch}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:14px;font-variant-numeric:tabular-nums}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:1px 8px;font-weight:600}
+.na{opacity:.55;font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.dl{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 22px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-size:14.5px;font-weight:700;text-decoration:none;border:1px solid transparent;transition:filter .15s,transform .12s}
+.dl:hover{filter:brightness(1.06)}
+.dl:active{transform:scale(.99)}
+.dl svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dl[aria-disabled=true]{background:transparent;color:var(--muted);border:1px dashed var(--line-strong);pointer-events:none}
+.dl.secondary{background:transparent;color:var(--text);border:1px solid var(--line-strong);font-weight:700}
+.dl.secondary:hover{border-color:var(--accent);color:var(--accent);filter:none}
+html[dir=rtl] .back svg{transform:scaleX(-1)}
+.sec{margin-top:34px}
+.sec h2{margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+ul.feat{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+ul.feat li{position:relative;padding-inline-start:26px;font-size:15px;line-height:1.6}
+ul.feat li::before{content:"";position:absolute;inset-inline-start:6px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:.85}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.shots figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.shots figure.wide{grid-column:span 2}
+@media (max-width:560px){.shots figure.wide{grid-column:auto}}
+.shots img{display:block;width:100%;height:auto}
+.note{margin-top:18px;background:var(--card);border:1px solid var(--line);border-inline-start:3px solid var(--accent);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--muted)}
+footer{margin-top:40px;padding:22px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:1px}
+footer a:hover{color:var(--accent);border-color:var(--accent)}
+html[lang=en] .ar{display:none}
+html[lang=ar] .en{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.bar{position:static}}
+</style>
+</head>
+<body data-pkg="com.Eid.files">
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Eid Labs" dir="ltr"><span class="mark" aria-hidden="true">E</span><span class="wm">Eid <b>Labs</b></span></a>
+    <div class="ctrl">
+      <button class="btn-ic" id="lang" type="button" aria-label="Switch language">EN</button>
+      <button class="btn-ic" id="theme" type="button" aria-label="Theme"></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <a class="back" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="ar">كل التطبيقات</span><span class="en">All apps</span></a>
+  <section class="hero-card">
+  <div class="hero">
+    <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.7l2 2.2H18.5A2.5 2.5 0 0 1 21 9.7v8.8A2.5 2.5 0 0 1 18.5 21h-13A2.5 2.5 0 0 1 3 18.5z"/></svg></span>
+    <div>
+      <h1>ملفاتي</h1>
+      <p class="kind"><span class="ar">ملفات</span><span class="en">Files</span></p>
+    </div>
+  </div>
+  <p class="blurb"><span class="ar">مدير ملفات بشجرة حقيقية، مفضلة وآخر الملفات، وضغط وفك <bdi dir="ltr">zip</bdi>.</span><span class="en">A file manager with a real tree, favourites and recent files, plus zip packing and unpacking.</span></p>
+  <div class="meta">
+    <span class="pill" id="ver">v4.2</span>
+    <span id="size" class="na">—</span>
+  </div>
+  <div class="actions">
+    <a class="dl" id="dl" href="../downloads/com.Eid.files-4.2.apk"><span class="ar">تحميل</span><span class="en">Download</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 3.6-3.6M12 14 8.4 10.4"/><path d="M5 18h14"/></svg></a>
+    <a class="dl secondary" href="../index.html"><span class="ar">رجوع للتطبيقات</span><span class="en">Back to apps</span></a>
+  </div>
+  </section>
+  <section class="sec">
+    <h2><span class="ar">إيه اللي جواه</span><span class="en">What is inside</span></h2>
+    <ul class="feat ar"><li>تصفّح بالشجرة، وكل مجلد بيفتح شبكة</li><li>التطبيقات المثبّتة في تاب لوحده</li><li>نسخ ونقل وحذف وتغيير اسم، وتحديد أكتر من ملف مرة واحدة</li><li>ضغط وفك <bdi dir="ltr">zip</bdi></li><li>مشاركة كذا ملف في مرة واحدة</li><li>بحث فوري وترتيب</li></ul>
+    <ul class="feat en"><li>Browse as a tree, and every folder opens as a grid</li><li>Installed apps in their own tab</li><li>Copy, move, delete and rename, with multi-select</li><li>Zip and unzip</li><li>Share several files at once</li><li>Instant search and sorting</li></ul>
+  </section>
+  <section class="sec"><h2><span class="ar">صور من التطبيق</span><span class="en">Screenshots</span></h2><div class="shots"><figure><img src="../img/files-1.webp" alt="ملفاتي" loading="lazy" width="704" height="1451"></figure><figure><img src="../img/files-2.webp" alt="ملفاتي" loading="lazy" width="704" height="1451"></figure></div></section>
+  
+  <footer>
+    <span>Eid Labs · <span class="ar">٢٠٢٦</span><span class="en">2026</span></span>
+    <span><a href="../index.html"><span class="ar">كل التطبيقات</span><span class="en">All apps</span></a></span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var qs=new URLSearchParams(location.search);
+  var S={
+    get:function(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},
+    set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  };
+  var theme=qs.get('theme')||S.get('eid-theme','auto');
+  var lang=qs.get('lang')||S.get('eid-lang','ar');
+  var TICON={
+    auto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor" stroke="none"/></svg>',
+    light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"/></svg>',
+    dark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.6 8.6 0 1 0 10.2 10.2z"/></svg>'
+  };
+  var T={ar:{theme:'المظهر: ',auto:'زي النظام',light:'فاتح',dark:'غامق',lang:'التبديل للإنجليزي'},
+         en:{theme:'Theme: ',auto:'System',light:'Light',dark:'Dark',lang:'Switch to Arabic'}};
+  function applyTheme(){
+    document.documentElement.dataset.theme=theme;
+    var dark=theme==='dark'||(theme==='auto'&&window.matchMedia('(prefers-color-scheme:dark)').matches);
+    var m=document.querySelector('meta[name=theme-color]'); if(m)m.setAttribute('content',dark?'#0a0f0c':'#f6f7f6');
+    var b=document.getElementById('theme');
+    b.innerHTML='<span aria-hidden="true">'+TICON[theme]+'</span>';
+    b.setAttribute('aria-label',T[lang].theme+T[lang][theme]);
+  }
+  function applyLang(){
+    document.documentElement.lang=lang;
+    document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+    var b=document.getElementById('lang');
+    b.textContent=lang==='ar'?'EN':'ع';
+    b.setAttribute('aria-label',T[lang].lang);
+  }
+  document.getElementById('theme').addEventListener('click',function(){
+    var o=['auto','light','dark']; theme=o[(o.indexOf(theme)+1)%o.length]; S.set('eid-theme',theme); applyTheme();
+  });
+  document.getElementById('lang').addEventListener('click',function(){
+    lang=lang==='ar'?'en':'ar'; S.set('eid-lang',lang); applyLang(); applyTheme();
+  });
+  window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(){if(theme==='auto')applyTheme()});
+  applyLang(); applyTheme();
+
+  // تحديث رقم الإصدار والحجم ولينك التحميل من الكتالوج الحقيقي
+  var pkg=document.body.getAttribute('data-pkg');
+  fetch('../catalog.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(j){
+    var a=(j.apps||[]).filter(function(x){return x.package===pkg})[0];
+    if(!a) return;
+    var ver=document.getElementById('ver'), size=document.getElementById('size'), dl=document.getElementById('dl');
+    if(ver&&a.versionName) ver.textContent='v'+a.versionName;
+    if(size){
+      if(a.size>0){ size.textContent = a.size>=1048576 ? (a.size/1048576).toFixed(1)+' MB' : Math.max(1,Math.round(a.size/1024))+' KB'; size.classList.remove('na'); }
+    }
+    if(dl&&a.url){
+      var u=String(a.url);
+      dl.href = /^(https?:|\/)/.test(u) ? u : '../'+u.replace(/^\.\//,'');
+      dl.removeAttribute('aria-disabled'); dl.removeAttribute('tabindex');
+    }
+  }).catch(function(){});
+})();
+</script>
+
+</body>
+</html>

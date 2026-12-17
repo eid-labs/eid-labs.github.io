@@ -131,6 +131,17 @@
       "sha256": "fcce4ddc92d0b2a24eb539a1a0a16b0e6a863a26a6c9acd4cd0785b407fff352",
       "changelog": "",
       "minSdk": 24
+    },
+    {
+      "package": "com.Eid.tempmail",
+      "name": "بريدي مؤقت",
+      "versionCode": 11,
+      "versionName": "1.9",
+      "url": "downloads/com.Eid.tempmail.apk",
+      "size": 474512,
+      "sha256": "13bdff84e8081a65b14baa9b2726a3d1c5b7eba8549a6f56a3c016fd49169d79",
+      "changelog": "",
+      "minSdk": 21
     }
   ]
 }

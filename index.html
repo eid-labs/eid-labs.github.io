@@ -190,7 +190,8 @@ const APPS=[
  {p:'com.Eid.installer',s:'installer',n:'المثبت',k:['تثبيت','Installer'],d:['يثبّت التحديثات بصمت عن طريق Shizuku، ويتأكد من التوقيع قبل التثبيت.','Silent installs through Shizuku, with a signature check before it installs.'],i:'installer',v:'8.0'},
  {p:'com.Eid.mishghali',s:'mishghali',n:'مشغالي',k:['موسيقى','Music'],d:['مشغّل موسيقى بيقرا من مجلداتك، وقوايم تشغيل بتتحفظ.','Music player that reads your folders and keeps your playlists.'],i:'music',v:'1.40'},
  {p:'com.Eid.downloader',s:'download',n:'تحميل',k:['تحميل','Downloader'],d:['ينزّل فيديو أو صوت من يوتيوب ومواقع تانية، وتختار الجودة.','Download video or audio from YouTube and other sites, in the quality you pick.'],i:'download',v:'1.1'},
- {p:'com.Eid.mail',s:'mail',n:'بريدي',k:['بريد','Mail'],d:['قارئ بريد بيسحب رسايلك من أي حساب IMAP، بكاش محلي وتنبيه بالبريد الجديد.','Email reader that pulls your messages from any IMAP account, with a local cache and new mail alerts.'],i:'mail',v:'1.0'}
+ {p:'com.Eid.mail',s:'mail',n:'بريدي',k:['بريد','Mail'],d:['قارئ بريد بيسحب رسايلك من أي حساب IMAP، بكاش محلي وتنبيه بالبريد الجديد.','Email reader that pulls your messages from any IMAP account, with a local cache and new mail alerts.'],i:'mail',v:'1.0'},
+ {p:'com.Eid.tempmail',s:'tempmail',n:'بريدي مؤقت',k:['بريد','Mail'],d:['بريدي مؤقت — عناوين بريد مؤقتة، أكتر من مزوّد، وكود التفعيل بيتلقط لوحده.','Temporary mail — disposable addresses, several providers, and the activation code is picked up automatically.'],i:'mail',v:'1.9',pg:0}
 ];
 
 const I18N={
@@ -228,19 +229,19 @@ function fmtSize(b){if(!b||b<=0)return'';return b>=1048576?(b/1048576).toFixed(1
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function bdi(s){return String(s).replace(/([A-Za-z][A-Za-z0-9.+#\/\-]*)/g,'<bdi dir="ltr">$1</bdi>')}
 function card(a,t){
-  const c=CAT[a.p]||{}, ar=state.lang==='ar';
+  const c=CAT[a.p]||{}, ar=state.lang==='ar', hasPage=a.pg!==0;
   const ver=String(c.versionName||a.v||'').trim();
   const size=fmtSize(c.size);
   const url=String(c.url||'').trim();
   const ready=/^(https?:|downloads\/|\/)/.test(url);
   return '<article class="card">'
    +'<div class="card-top"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">'+ICO[a.i]+'</svg></span>'
-   +'<div class="titles"><h3><a href="apps/'+a.s+'.html">'+esc(a.n)+'</a></h3>'+(a.k[ar?0:1]!==a.n?'<p class="kind">'+esc(a.k[ar?0:1])+'</p>':'')+'</div></div>'
+   +'<div class="titles"><h3>'+(hasPage?'<a href="apps/'+a.s+'.html">'+esc(a.n)+'</a>':esc(a.n))+'</h3>'+(a.k[ar?0:1]!==a.n?'<p class="kind">'+esc(a.k[ar?0:1])+'</p>':'')+'</div></div>'
    +'<p class="desc">'+bdi(esc(a.d[ar?0:1]))+'</p>'
    +'<div class="meta">'+(ver?'<span class="pill">v'+esc(ver)+'</span>':'')+(size?'<span>'+size+'</span>':'<span class="na" title="'+esc(t.noSize)+'">—</span>')+'</div>'
    +'<div class="actions"><a class="dl" href="'+(ready?esc(url):'#')+'"'+(ready?'':' aria-disabled="true" tabindex="-1"')+'>'
    +esc(ready?t.download:t.soon)+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 3.6-3.6M12 14 8.4 10.4"/><path d="M5 18h14"/></svg></a>'
-   +'<a class="more" href="apps/'+a.s+'.html">'+esc(t.details)+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>'
+   +(hasPage?'<a class="more" href="apps/'+a.s+'.html">'+esc(t.details)+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>':'')+'</div>'
    +'</article>';
 }
 function applyTheme(){

@@ -1,12 +1,16 @@
 TAHMIL — OPEN SOURCE NOTICES
 تطبيق «تحميل» — إشعارات البرمجيات مفتوحة المصدر
 
-Version 1.1 (20)   SHA-256 of the APK: 5695a045dddcd1dc31346bc8350321d033835f94be01c6d6b96bc771403a98da
+Tahmil 1.1 — build 22   (النسخة 1.1 — بناء 22)
 
 This app is distributed under the GNU General Public License, version 3.
-The complete corresponding source for this exact build is available at:
+The complete corresponding source for this build is available at:
     https://eid-labs.github.io/downloads/source/
-and on written request to: <ضع بريد التواصل هنا قبل النشر>
+Project page and contact: https://github.com/eid-labs
+
+السورس المقابل للنسخة دي متاح على:
+    https://eid-labs.github.io/downloads/source/
+صفحة المشروع والتواصل: https://github.com/eid-labs
 
 ==============================================================================
 COMPONENTS

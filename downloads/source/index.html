@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سورس تطبيق تحميل — Tahmil source</title>
+<style>
+:root{--bg:#0b1512;--card:#122320;--line:#1e3b34;--txt:#eaf5f1;--dim:#9db3ac;--accent:#39d98a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);line-height:1.7;
+ font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:clamp(22px,5vw,30px);margin:0 0 6px}
+.sub{color:var(--dim);margin:0 0 18px;font-size:14px}
+p{font-size:15px;margin:0 0 14px}
+.file{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px}
+.fname{display:block;color:var(--accent);text-decoration:none;font-size:15.5px;font-weight:700;word-break:break-all}
+.fname:hover{text-decoration:underline}
+.meta{color:var(--dim);font-size:13px;margin-top:2px}
+.sha{display:block;margin-top:6px;font-size:11.5px;color:#8aa39b;word-break:break-all;
+ font-family:ui-monospace,Menlo,monospace}
+h2{font-size:15px;margin:22px 0 8px;color:var(--dim);font-weight:600}
+ul{padding-right:20px;margin:0}
+li{margin:4px 0;font-size:14.5px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.back{display:inline-block;margin-top:24px;color:var(--accent);text-decoration:none;font-size:14px}
+footer{margin-top:26px;color:#6f857f;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>سورس تطبيق تحميل</h1>
+  <p class="sub">Tahmil — corresponding source</p>
+
+  <p>تطبيق «تحميل» بيستخدم <bdi><strong>youtubedl-android</strong></bdi> و<bdi><strong>yt-dlp</strong></bdi>، وبيتوزع تحت
+  رخصة <strong>GNU GPL-3.0</strong>. الصفحة دي بتوفّر السورس المقابل والإشعارات.</p>
+
+  <div class="file">
+    <a class="fname" href="tahmil-1.1.21-source.zip">tahmil-1.1.21-source.zip</a>
+    <div class="meta">أرشيف السورس الكامل · 141,572 بايت</div>
+    <code class="sha">SHA-256: a35f503891158bd7a54744b3fc42d4fbec30614dc701f9b86e781e53a2585b9d</code>
+  </div>
+  <div class="file">
+    <a class="fname" href="tahmil-NOTICES.txt">tahmil-NOTICES.txt</a>
+    <div class="meta">إشعارات المكوّنات والتراخيص · 88,770 بايت</div>
+    <code class="sha">SHA-256: c1dd319d19b121f0d5ea7e64ea5896263c0e089406d14e412b82c40b65b36c14</code>
+  </div>
+  <div class="file">
+    <a class="fname" href="tahmil-COMPONENTS.md">tahmil-COMPONENTS.md</a>
+    <div class="meta">قائمة المكوّنات ونسخها · 5,588 بايت</div>
+    <code class="sha">SHA-256: be4ca52c36d26f6b365cdf01b2e547f86bfbc794a724e9bb924fa983bc1a59b1</code>
+  </div>
+
+  <h2>جوه الأرشيف</h2>
+  <ul>
+    <li>كود التطبيق كامل: <code>java/</code> و<code>res/</code> و<code>AndroidManifest.xml</code> و<code>build.sh</code>.</li>
+    <li><code>docs/BUILDING.md</code> — خطوات البناء.</li>
+    <li><code>docs/PYTHON-BUNDLE.md</code> — تفاصيل حزمة بايثون اللي جوه التطبيق.</li>
+    <li><code>SOURCE-OFFER.md</code> — عرض السورس المكتوب.</li>
+  </ul>
+
+  <a class="back" href="../../eid/">← رجوع لمتجر عيد</a>
+  <footer>الملفات مرفوعة زي ما هي من غير أي تعديل.</footer>
+</div>
+</body>
+</html>

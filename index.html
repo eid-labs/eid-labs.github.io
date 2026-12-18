@@ -157,6 +157,20 @@ footer a:hover{color:var(--accent);border-color:var(--accent)}
     </div>
     <div class="grid" id="grid"></div>
   </section>
+  <section class="sec" id="tools">
+    <div class="sec-head">
+      <h2 data-i18n="toolsTitle">أدوات</h2>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="card-top"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v10.4m0 0 3.7-3.7M12 13.4 8.3 9.7"/><path d="M4 15.5v3A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-3"/></svg></span>
+          <div class="titles"><h3><a href="audio.html" data-i18n="toolAudioTitle">استخراج الصوت من يوتيوب</a></h3><p class="kind" data-i18n="toolKind">أداة</p></div>
+        </div>
+        <p class="desc" data-i18n="toolAudioDesc">الصق لينك الفيديو، وتطبيق «تحميل» ينزّل الصوت بصيغته الأصلية من غير تحويل.</p>
+        <div class="actions"><a class="more" href="audio.html"><span data-i18n="openTool">افتح الأداة</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+      </article>
+    </div>
+  </section>
   <footer>
     <span id="foot-brand">Eid Labs · ٢٠٢٦</span>
     <span><a href="catalog.json" target="_blank" rel="noopener">catalog.json</a></span>
@@ -199,11 +213,13 @@ const I18N={
    h1:'تطبيقات <em>أندرويد</em> بتتبني <span class="nw">واحدة واحدة</span>.',
    lede:'مشروع شخصي، كل تطبيق بيبدأ من فكرة وبيتظبط بالاستخدام والملاحظات، وبيتحدّث باستمرار.',
    appsTitle:'التطبيقات',count:'{n} تطبيق',download:'تحميل',details:'التفاصيل',soon:'قريبًا',noSize:'الحجم غير متاح',
+   toolsTitle:'أدوات',toolAudioTitle:'استخراج الصوت من يوتيوب',toolKind:'أداة',toolAudioDesc:'الصق لينك الفيديو، وتطبيق «تحميل» ينزّل الصوت بصيغته الأصلية من غير تحويل.',openTool:'افتح الأداة',
    theme:{auto:'زي النظام',light:'فاتح',dark:'غامق'}},
  en:{title:'Eid Labs — Android apps',footer:'Eid Labs · 2026',badge:'Android apps',
    h1:'<em>Android</em> apps, built one at a time.',
    lede:'A personal project. Every app starts as an idea, then gets shaped by real use and feedback, and stays updated.',
    appsTitle:'Apps',count:'{n} apps',download:'Download',details:'Details',soon:'Soon',noSize:'Size unavailable',
+   toolsTitle:'Tools',toolAudioTitle:'Extract audio from YouTube',toolKind:'Tool',toolAudioDesc:'Paste a video link, and the Download app saves the audio in its original format, no conversion.',openTool:'Open tool',
    theme:{auto:'System',light:'Light',dark:'Dark'}}
 };
 const SAMPLE={'apps':APPS.map(a=>({package:a.p,name:a.n,versionName:a.v,versionCode:0,url:'',size:0,sha256:'',changelog:'',minSdk:0}))};

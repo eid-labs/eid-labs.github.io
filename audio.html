@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استخراج الصوت من يوتيوب — Eid Labs</title>
+<meta name="description" content="الصق لينك فيديو يوتيوب، وتطبيق تحميل ينزّل الصوت بصيغته الأصلية.">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#f6f7f6; --card:#ffffff; --text:#0f1613; --muted:#5c6862;
+    --line:#e2e7e3; --line-strong:#d3dbd5;
+    --accent:#15803d; --accent-ink:#ffffff; --accent-soft:#e7f4ec; --accent-line:#bfe3cd;
+    --shadow:0 1px 2px rgba(16,24,20,.04), 0 8px 24px -12px rgba(16,24,20,.18);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;
+    line-height:1.7; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 18px}
+  .bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--text);font-weight:700}
+  .mark{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:15px;line-height:1}
+  .wm b{font-weight:800}
+  .back{font-size:14px;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--text)}
+
+  main{padding:30px 0 64px}
+  h1{font-size:27px;line-height:1.35;margin:0 0 8px;letter-spacing:-.2px}
+  .sub{color:var(--muted);font-size:15.5px;margin:0 0 22px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+  .step{display:flex;gap:10px;align-items:flex-start;margin-bottom:16px}
+  .step:last-child{margin-bottom:0}
+  .num{flex:0 0 26px;height:26px;border-radius:50%;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:2px}
+  .step h2{font-size:15.5px;margin:0 0 8px;font-weight:700}
+  .step p{margin:0;font-size:14px;color:var(--muted)}
+  .step .body{flex:1;min-width:0}
+
+  .field{display:flex;gap:8px;margin-top:2px}
+  input[type=url]{
+    flex:1;min-width:0;padding:12px 13px;border:1px solid var(--line-strong);border-radius:12px;
+    font-size:16px;background:var(--card);color:var(--text);direction:ltr;text-align:left;font-family:inherit
+  }
+  input[type=url]:focus{outline:2px solid var(--accent);border-color:var(--accent);outline-offset:1px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:0;border-radius:12px;font-family:inherit;font-size:16px;font-weight:700;
+    cursor:pointer;text-decoration:none;padding:13px 16px;transition:background .15s ease,transform .05s ease
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink);width:100%;font-size:17px;padding:15px 18px}
+  .btn-primary:hover{background:#126b33}
+  .btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--line-strong);white-space:nowrap}
+  .btn-ghost:hover{background:var(--accent-soft);border-color:var(--accent-line)}
+  .btn-line{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);width:100%}
+  .btn-line:hover{background:#d9eee2}
+  .under{font-size:13px;color:var(--muted);margin:9px 0 0;text-align:center}
+  .ok{font-size:13px;color:var(--accent);margin:8px 0 0;display:none}
+  .ok.on{display:block}
+
+  .why{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .why h2{font-size:15px;margin:0 0 8px}
+  .why p{margin:0;font-size:14.5px;color:var(--muted)}
+  .why p + p{margin-top:8px}
+  .why b{color:var(--text);font-weight:700}
+
+  footer{margin-top:26px;text-align:center;font-size:13px;color:var(--muted)}
+  footer a{color:var(--muted)}
+  .only-android{display:none}
+  body.android .only-android{display:block}
+  @media (max-width:420px){
+    h1{font-size:24px}
+    .field{flex-direction:column}
+    .btn-ghost{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="https://eid-labs.github.io/" dir="ltr" aria-label="Eid Labs">
+      <span class="mark" aria-hidden="true">E</span><span class="wm">Eid <b>Labs</b></span>
+    </a>
+    <a class="back" href="https://eid-labs.github.io/">كل التطبيقات ←</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>استخراج الصوت من يوتيوب</h1>
+  <p class="sub">الصق لينك الفيديو، وتطبيق «تحميل» ينزّل الصوت بصيغته الأصلية (m4a أو webm) من غير أي تحويل.</p>
+
+  <div class="card">
+    <div class="step">
+      <div class="num">١</div>
+      <div class="body">
+        <h2>الصق لينك الفيديو</h2>
+        <div class="field">
+          <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+                 placeholder="https://www.youtube.com/watch?v=...">
+          <button class="btn btn-ghost" id="copy" type="button">انسخ</button>
+        </div>
+        <p class="ok" id="copied">اتنسخ. الصقه في خانة التطبيق.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">٢</div>
+      <div class="body">
+        <h2>افتح تطبيق تحميل</h2>
+        <a class="btn btn-primary" id="openApp" href="https://eid-labs.github.io/downloads/com.Eid.downloader-1.1-22.apk">افتح تطبيق تحميل</a>
+        <p class="under">بينزّل تطبيق أندرويد (APK).</p>
+        <div class="only-android" id="intentWrap">
+          <button class="btn btn-line" id="intentBtn" type="button">التطبيق مثبّت؟ افتحه من هنا</button>
+          <p class="under">بيفتح التطبيق وبيبعتله اللينك اللي فوق.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">٣</div>
+      <div class="body">
+        <h2>دوس تحميل جوه التطبيق</h2>
+        <p>التطبيق بيعرض كل الجودات، وتختار الصوت الأصلي. الملف بيتحفظ في مجلد Download.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="why">
+    <h2>ليه مش من المتصفح؟</h2>
+    <p><b>يوتيوب بيرفض سيرفرات الاستضافة</b> وبيعتبرها بوت، فالسيرفر اللي بيستخرج الصوت بيقف بعد شوية.</p>
+    <p><b>الموبايل بيشتغل عادي</b> لأنه على شبكة إنترنت عادية، عشان كده الاستخراج بيحصل جوه التطبيق على تليفونك.</p>
+  </section>
+
+  <footer>
+    <a href="https://eid-labs.github.io/">Eid Labs</a> · الصفحة دي مش بتخزّن أي حاجة ومش بتبعت اللينك لأي سيرفر.
+  </footer>
+</main>
+
+<script>
+(function(){
+  var APK = "https://eid-labs.github.io/downloads/com.Eid.downloader-1.1-22.apk";
+  var PKG = "com.Eid.downloader";
+  var $ = function(id){ return document.getElementById(id); };
+  var input = $('url'), copyBtn = $('copy'), copied = $('copied');
+
+  function isAndroid(){
+    return /android/i.test(navigator.userAgent || '');
+  }
+
+  function cleanLink(){
+    var v = (input.value || '').trim();
+    if(!v) return '';
+    if(!/^https?:\/\//i.test(v)) v = 'https://' + v;
+    return v;
+  }
+
+  // زرار النسخ: بيستخدم clipboard ولو مش متاح بيرجع للطريقة القديمة
+  copyBtn.addEventListener('click', function(){
+    var v = cleanLink();
+    if(!v){ input.focus(); return; }
+    function done(){
+      copied.classList.add('on');
+      setTimeout(function(){ copied.classList.remove('on'); }, 2600);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(v).then(done, function(){ legacy(); });
+    } else { legacy(); }
+    function legacy(){
+      var t = document.createElement('textarea');
+      t.value = v; t.setAttribute('readonly','');
+      t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); } catch(e) {}
+      document.body.removeChild(t);
+    }
+  });
+
+  // على أندرويد: زرار intent بيفتح التطبيق، ولو فيه لينك بيبعته معاه
+  if(isAndroid()){
+    document.body.classList.add('android');
+    $('intentBtn').addEventListener('click', function(){
+      var link = cleanLink();
+      var parts = ['package=' + PKG];
+      if(link){
+        parts.push('action=android.intent.action.SEND');
+        parts.push('type=text/plain');
+        parts.push('S.android.intent.extra.TEXT=' + encodeURIComponent(link));
+      } else {
+        parts.push('action=android.intent.action.MAIN');
+        parts.push('category=android.intent.category.LAUNCHER');
+      }
+      parts.push('S.browser_fallback_url=' + encodeURIComponent(APK));
+      window.location.href = 'intent://#Intent;' + parts.join(';') + ';end';
+    });
+  }
+})();
+</script>
+</body>
+</html>

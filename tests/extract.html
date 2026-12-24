@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نزّل فيديو أو صوت من لينك — Eid Labs</title>
+<meta name="description" content="الصق لينك يوتيوب أو فيسبوك، ونزّل الصوت بصيغته الأصلية على طول من المتصفح.">
+<link rel="canonical" href="https://eid-labs.github.io/extract.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eid Labs">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="نزّل فيديو أو صوت من لينك — Eid Labs">
+<meta property="og:description" content="الصق لينك يوتيوب أو فيسبوك، ونزّل الصوت بصيغته الأصلية على طول من المتصفح.">
+<meta property="og:url" content="https://eid-labs.github.io/extract.html">
+<meta name="theme-color" content="#f6f7f6">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#f6f7f6; --card:#ffffff; --text:#0f1613; --muted:#5c6862;
+    --line:#e2e7e3; --line-strong:#d3dbd5;
+    --accent:#15803d; --accent-ink:#ffffff; --accent-soft:#e7f4ec; --accent-line:#bfe3cd;
+    --shadow:0 1px 2px rgba(16,24,20,.04), 0 8px 24px -12px rgba(16,24,20,.18);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;
+    line-height:1.7; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 18px}
+  .bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--text);font-weight:700}
+  .mark{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:15px;line-height:1}
+  .wm b{font-weight:800}
+  .back{font-size:14px;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--text)}
+
+  main{padding:28px 0 64px}
+  h1{font-size:26px;line-height:1.35;margin:0 0 8px;letter-spacing:-.2px}
+  .sub{color:var(--muted);font-size:15.5px;margin:0 0 20px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+  .card + .card{margin-top:12px}
+
+  label.lbl{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:7px}
+  .field{display:flex;gap:8px}
+  input[type=url]{
+    flex:1;min-width:0;padding:12px 13px;border:1px solid var(--line-strong);border-radius:12px;
+    font-size:16px;background:var(--card);color:var(--text);direction:ltr;text-align:left;font-family:inherit
+  }
+  input[type=url]:focus{outline:2px solid var(--accent);border-color:var(--accent);outline-offset:1px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:0;border-radius:12px;font-family:inherit;font-size:16px;font-weight:700;
+    cursor:pointer;text-decoration:none;padding:13px 16px;transition:background .15s ease,transform .05s ease
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink);white-space:nowrap}
+  .btn-primary:hover{background:#126b33}
+  .btn-primary[disabled]{opacity:.65;cursor:default}
+  .btn-full{width:100%;font-size:16.5px;padding:14px 18px}
+  .btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--line-strong);white-space:nowrap;font-size:14.5px;padding:11px 14px}
+  .btn-ghost:hover{background:var(--accent-soft);border-color:var(--accent-line)}
+  .hint{font-size:13px;color:var(--muted);margin:9px 0 0}
+
+  .msg{margin-top:12px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;font-size:14.5px}
+  .msg.err{border-color:#f0c9c4;background:#fdf2f0;color:#8a2b1e}
+  .msg.busy{color:var(--muted)}
+
+  /* نتيجة */
+  .media{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;margin-top:12px}
+  .media img{width:112px;height:63px;object-fit:cover;border-radius:10px;background:var(--line);flex:0 0 auto}
+  .media img:not([src]){display:none}
+  .media .m-txt{min-width:0}
+  .media h2{font-size:15.5px;line-height:1.45;margin:0 0 4px;font-weight:700;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+  .media p{margin:0;font-size:13px;color:var(--muted)}
+
+  h3.sec{font-size:14px;font-weight:800;margin:0 0 4px;display:flex;align-items:center;gap:7px}
+  .sec-note{font-size:13px;color:var(--muted);margin:0 0 12px}
+
+  .dl{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    text-decoration:none;color:var(--text);border:1px solid var(--line-strong);
+    border-radius:12px;padding:11px 13px;margin-bottom:8px;background:var(--card);
+    transition:background .15s ease,border-color .15s ease
+  }
+  .dl:hover{background:var(--accent-soft);border-color:var(--accent-line)}
+  .dl:last-child{margin-bottom:0}
+  .dl .l{display:flex;flex-direction:column;min-width:0}
+  .dl .q{font-weight:700;font-size:15px}
+  .dl .s{font-size:12.5px;color:var(--muted)}
+  .dl .go{flex:0 0 auto;font-size:13px;font-weight:800;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:9px;padding:5px 10px}
+  .tag{display:inline-block;font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:1px 8px;margin-inline-start:6px;vertical-align:middle}
+
+  .appbox{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:14px;padding:13px}
+  .appbox p{margin:0 0 10px;font-size:13.5px;color:#23503a}
+  .under{font-size:12.5px;color:var(--muted);margin:8px 0 0;text-align:center}
+  .ok{font-size:13px;color:var(--accent);margin:8px 0 0;display:none;text-align:center}
+  .ok.on{display:block}
+
+  details{margin-top:10px}
+  details > summary{cursor:pointer;font-size:13.5px;color:var(--muted);font-weight:700;list-style:none}
+  details > summary::-webkit-details-marker{display:none}
+  details > summary::before{content:"＋";margin-inline-end:6px;color:var(--accent);font-weight:800}
+  details[open] > summary::before{content:"－"}
+  details .inner{padding-top:10px}
+
+  .why{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .why h2{font-size:15px;margin:0 0 8px}
+  .why p{margin:0;font-size:14.5px;color:var(--muted)}
+  .why p + p{margin-top:8px}
+  .why b{color:var(--text);font-weight:700}
+
+  footer{margin-top:26px;text-align:center;font-size:13px;color:var(--muted)}
+  footer a{color:var(--muted)}
+  .only-android{display:none}
+  body.android .only-android{display:block}
+  [hidden]{display:none !important}
+  @media (max-width:420px){
+    h1{font-size:23px}
+    .field{flex-direction:column}
+    .btn-primary{width:100%}
+    .media img{width:96px;height:54px}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="https://eid-labs.github.io/" dir="ltr" aria-label="Eid Labs">
+      <span class="mark" aria-hidden="true">E</span><span class="wm">Eid <b>Labs</b></span>
+    </a>
+    <a class="back" href="https://eid-labs.github.io/">كل التطبيقات ←</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>نزّل فيديو أو صوت من لينك</h1>
+  <p class="sub">الصق لينك من يوتيوب أو فيسبوك، واختار الصوت أو الفيديو.</p>
+
+  <div class="card">
+    <label class="lbl" for="url">لينك الفيديو</label>
+    <div class="field">
+      <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+             placeholder="https://www.youtube.com/watch?v=...">
+      <button class="btn btn-primary" id="go" type="button">استخراج</button>
+    </div>
+    <p class="hint">يوتيوب، يوتيوب شورتس، يوتيوب ميوزيك، وفيسبوك.</p>
+  </div>
+
+  <div id="msg" class="msg" hidden></div>
+
+  <section id="result" hidden>
+    <div class="media" id="media">
+      <img id="thumb" alt="" referrerpolicy="no-referrer">
+      <div class="m-txt">
+        <h2 id="title"></h2>
+        <p id="meta"></p>
+      </div>
+    </div>
+
+    <div class="card" id="audioCard" hidden>
+      <h3 class="sec">الصوت</h3>
+      <p class="sec-note">بصيغته الأصلية زي ما يوتيوب بيبعته، من غير أي تحويل.</p>
+      <div id="audioList"></div>
+    </div>
+
+    <div class="card" id="videoCard">
+      <h3 class="sec">الفيديو بالصوت</h3>
+      <p class="sec-note" id="videoNote"></p>
+      <div class="appbox">
+        <p id="appWhy"></p>
+        <a class="btn btn-primary btn-full" id="appBtn" href="#">افتح في تطبيق «تحميل»</a>
+        <p class="under" id="appUnder">التطبيق بيعرض كل الجودات، والصوت مع الفيديو في ملف واحد.</p>
+      </div>
+      <div class="only-android">
+        <button class="btn btn-ghost" id="copyBtn" type="button" style="width:100%;margin-top:10px">انسخ اللينك</button>
+        <p class="ok" id="copied">اتنسخ.</p>
+      </div>
+      <details id="silentBox" hidden>
+        <summary>فيديو بدون صوت (للمونتاج)</summary>
+        <div class="inner" id="silentList"></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="why">
+    <h2>ليه الفيديو بالصوت بينزل من التطبيق؟</h2>
+    <p><b>يوتيوب بيرفض سيرفرات الاستضافة</b> وبيعتبرها بوت، فمفيش سيرفر مجاني يقدر يجيب الفيديو والصوت مع بعض. عشان كده الفيديو بالصوت بينزل من تطبيق «تحميل» على تليفونك.</p>
+    <p><b>الصوت بينزل هنا على طول</b> من المتصفح، لأن الصوت ملف واحد مش محتاج دمج.</p>
+    <p>الصفحة مش بتخزّن أي حاجة. اللينك بيتبعت لخدمة استخراج عامة (Invidious) عشان تجيب لينكات التحميل، ومفيش أي حاجة بتتحفظ عندنا.</p>
+  </section>
+
+  <footer>
+    <a href="https://eid-labs.github.io/">Eid Labs</a> · نزّل بس الفيديوهات اللي مسموح لك تنزّلها.
+  </footer>
+</main>
+
+<script>
+(function(){
+  var PKG = "com.Eid.downloader";
+  var APK = "https://eid-labs.github.io/downloads/com.Eid.downloader-1.1-22.apk";
+  var INSTANCES = ["yt.chocolatemoo53.com", "invidious.f5.si", "yewtu.be"];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var input = $('url'), goBtn = $('go'), msg = $('msg'), result = $('result');
+  var lastLink = '';
+
+  function isAndroid(){ return /android/i.test(navigator.userAgent || ''); }
+  if(isAndroid()) document.body.classList.add('android');
+
+  function cleanLink(){
+    var v = (input.value || '').trim();
+    if(!v) return '';
+    if(!/^https?:\/\//i.test(v)) v = 'https://' + v;
+    return v;
+  }
+
+  function parse(link){
+    var u;
+    try { u = new URL(link); } catch(e){ return null; }
+    var host = u.hostname.replace(/^www\./,'').replace(/^m\./,'');
+    if(host === 'youtu.be'){
+      var id = u.pathname.split('/').filter(Boolean)[0];
+      return id ? {kind:'youtube', id:id} : null;
+    }
+    if(/(^|\.)youtube\.com$/.test(host) || /(^|\.)youtube-nocookie\.com$/.test(host)){
+      var v = u.searchParams.get('v');
+      if(v) return {kind:'youtube', id:v};
+      var m = u.pathname.match(/\/(shorts|embed|live|v)\/([A-Za-z0-9_-]{6,})/);
+      if(m) return {kind:'youtube', id:m[2]};
+      return {kind:'youtube', id:null};
+    }
+    if(/(^|\.)facebook\.com$/.test(host) || /(^|\.)fb\.watch$/.test(host) || /(^|\.)fb\.me$/.test(host)){
+      return {kind:'facebook'};
+    }
+    return {kind:'other', host:host};
+  }
+
+  function showMsg(text, cls){
+    msg.textContent = text;
+    msg.className = 'msg' + (cls ? ' ' + cls : '');
+    msg.hidden = false;
+  }
+  function hideMsg(){ msg.hidden = true; msg.className = 'msg'; }
+
+  function mb(bytes){
+    if(!bytes) return '';
+    var n = Number(bytes);
+    if(!n || isNaN(n)) return '';
+    if(n > 1024*1024*1024) return (n/1024/1024/1024).toFixed(2) + ' جيجا';
+    return (n/1024/1024).toFixed(1) + ' ميجا';
+  }
+
+  function safeName(s){
+    return (s || 'video').replace(/[\\/:*?"<>|\n\r\t]+/g,' ').replace(/\s+/g,' ').trim().slice(0,70) || 'video';
+  }
+
+  function fmtDur(sec){
+    sec = Number(sec) || 0;
+    var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
+    var pad = function(n){ return n<10 ? '0'+n : ''+n; };
+    return h ? h+':'+pad(m)+':'+pad(s) : m+':'+pad(s);
+  }
+
+  function clearResult(){
+    result.hidden = true;
+    $('audioList').innerHTML = '';
+    $('silentList').innerHTML = '';
+    $('silentBox').hidden = true;
+    $('audioCard').hidden = true;
+    $('thumb').removeAttribute('src');
+    $('title').textContent = '';
+    $('meta').textContent = '';
+  }
+
+  function appHref(link){
+    if(!isAndroid()){
+      return {href: APK, label: 'نزّل تطبيق «تحميل»'};
+    }
+    var parts = ['package=' + PKG];
+    if(link){
+      parts.push('action=android.intent.action.SEND');
+      parts.push('type=text/plain');
+      parts.push('S.android.intent.extra.TEXT=' + encodeURIComponent(link));
+    } else {
+      parts.push('action=android.intent.action.MAIN');
+      parts.push('category=android.intent.category.LAUNCHER');
+    }
+    parts.push('S.browser_fallback_url=' + encodeURIComponent(APK));
+    return {href: 'intent://#Intent;' + parts.join(';') + ';end', label: 'افتح في تطبيق «تحميل»'};
+  }
+
+  function setAppButton(link){
+    var a = appHref(link);
+    var btn = $('appBtn');
+    btn.href = a.href;
+    btn.textContent = a.label;
+  }
+
+  function linkRow(label, sub, href, tag){
+    var a = document.createElement('a');
+    a.className = 'dl';
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    var l = document.createElement('span');
+    l.className = 'l';
+    var q = document.createElement('span');
+    q.className = 'q';
+    q.textContent = label;
+    if(tag){
+      var t = document.createElement('span');
+      t.className = 'tag';
+      t.textContent = tag;
+      q.appendChild(t);
+    }
+    l.appendChild(q);
+    if(sub){
+      var s = document.createElement('span');
+      s.className = 's';
+      s.textContent = sub;
+      l.appendChild(s);
+    }
+    var go = document.createElement('span');
+    go.className = 'go';
+    go.textContent = 'تحميل';
+    a.appendChild(l); a.appendChild(go);
+    return a;
+  }
+
+  function buildLinks(info, id, host){
+    var af = info.adaptiveFormats || [];
+    var seen = {};
+    var audios = [], videos = [];
+
+    af.forEach(function(f){
+      var itag = String(f.itag || '');
+      var type = f.type || '';
+      if(seen[itag]) return;
+      if(!f.url) return;
+      if(type.indexOf('audio') === 0){
+        seen[itag] = 1;
+        audios.push(f);
+      } else if(type.indexOf('video') === 0 && /avc1/.test(type)){
+        seen[itag] = 1;
+        videos.push(f);
+      }
+    });
+
+    var base = safeName(info.title);
+    var byItag = {};
+    audios.forEach(function(f){ byItag[String(f.itag)] = f; });
+
+    var audioPicks = [
+      {itag:'140', label:'صوت m4a', desc:'128 kbps', tag:'الأفضل', ext:'m4a'},
+      {itag:'139', label:'صوت m4a', desc:'48 kbps', tag:'أصغر حجم', ext:'m4a'},
+      {itag:'251', label:'صوت webm (Opus)', desc:'160 kbps', tag:'', ext:'webm'}
+    ];
+
+    var list = $('audioList');
+    list.innerHTML = '';
+    var added = 0;
+    audioPicks.forEach(function(p){
+      var f = byItag[p.itag];
+      if(!f) return;
+      var size = mb(f.clen);
+      var sub = [p.desc, size].filter(Boolean).join(' · ');
+      var href = f.url + '&title=' + encodeURIComponent(base + ' - ' + p.desc.replace(' ','') + '.' + p.ext);
+      list.appendChild(linkRow(p.label, sub, href, p.tag));
+      added++;
+    });
+
+    if(!added){
+      $('audioCard').hidden = true;
+    } else {
+      $('audioCard').hidden = false;
+    }
+
+    // فيديو بدون صوت (اختياري)
+    var want = {'137':'1080p','136':'720p','134':'360p'};
+    var sList = $('silentList');
+    sList.innerHTML = '';
+    var sAdded = 0;
+    videos.forEach(function(f){
+      var itag = String(f.itag);
+      var q = want[itag];
+      if(!q) return;
+      var size = mb(f.clen);
+      var href = f.url + '&title=' + encodeURIComponent(base + ' - ' + q + '.mp4');
+      sList.appendChild(linkRow('فيديو ' + q, ['بدون صوت', size].filter(Boolean).join(' · '), href, ''));
+      sAdded++;
+    });
+    $('silentBox').hidden = sAdded === 0;
+  }
+
+  function renderYouTube(info, id, host){
+    $('title').textContent = info.title || '';
+    var metaBits = [];
+    if(info.author) metaBits.push(info.author);
+    if(info.lengthSeconds) metaBits.push(fmtDur(info.lengthSeconds));
+    $('meta').textContent = metaBits.join(' · ');
+
+    var thumbs = info.videoThumbnails || [];
+    var pick = null;
+    for(var i=0;i<thumbs.length;i++){
+      if(thumbs[i].quality === 'high' || thumbs[i].quality === 'sddefault'){ pick = thumbs[i]; break; }
+    }
+    if(!pick && thumbs.length) pick = thumbs[0];
+    if(pick && pick.url) $('thumb').src = pick.url.replace(/^https?:\/\/[^/]+/, 'https://' + host);
+
+    buildLinks(info, id, host);
+
+    $('videoNote').textContent = 'الفيديو والصوت في ملف واحد بيتحمّل من تطبيق «تحميل».';
+    $('appWhy').textContent = 'دوس الزرار، والتطبيق هيفتح باللينك جاهز.';
+    setAppButton(lastLink);
+    $('appUnder').textContent = 'التطبيق بيعرض كل الجودات، والصوت مع الفيديو في ملف واحد.';
+    result.hidden = false;
+    try { result.scrollIntoView({behavior:'smooth', block:'start'}); } catch(e){}
+  }
+
+  function renderOther(link, kind){
+    clearResult();
+    var fb = kind === 'facebook';
+    $('title').textContent = fb ? 'تحميل من فيسبوك' : 'تحميل من التطبيق';
+    $('meta').textContent = fb
+      ? 'فيسبوك مش بيدّي لينكات تحميل من المتصفح.'
+      : 'الصفحة بتستخرج من يوتيوب بس. باقي المواقع من التطبيق.';
+    $('thumb').removeAttribute('src');
+    $('audioCard').hidden = true;
+    $('silentBox').hidden = true;
+    $('videoNote').textContent = fb
+      ? 'التطبيق بينزّل فيديوهات فيسبوك بكل الجودات.'
+      : 'التطبيق بينزّل من مواقع كتير غير يوتيوب.';
+    $('appWhy').textContent = 'دوس الزرار، والتطبيق هيفتح باللينك جاهز.';
+    setAppButton(link);
+    $('appUnder').textContent = 'لو التطبيق مش مثبّت، الزرار بينزّلك ملف التثبيت.';
+    result.hidden = false;
+  }
+
+  function renderFailed(link){
+    clearResult();
+    $('title').textContent = 'الاستخراج مش شغال دلوقتي';
+    $('meta').textContent = 'خدمة الاستخراج مش رادة. جرّب تاني بعد شوية، أو نزّل من التطبيق.';
+    $('thumb').removeAttribute('src');
+    $('audioCard').hidden = true;
+    $('silentBox').hidden = true;
+    $('videoNote').textContent = 'التطبيق بينزّل الفيديو والصوت مع بعض بكل الجودات.';
+    $('appWhy').textContent = 'دوس الزرار، والتطبيق هيفتح باللينك جاهز.';
+    setAppButton(link);
+    $('appUnder').textContent = 'لو التطبيق مش مثبّت، الزرار بينزّلك ملف التثبيت.';
+    result.hidden = false;
+  }
+
+  function fetchInfo(id, i){
+    if(i >= INSTANCES.length) return Promise.reject(new Error('no instance'));
+    var host = INSTANCES[i];
+    var url = 'https://' + host + '/api/v1/videos/' + encodeURIComponent(id) + '?local=true';
+    var ctl = new AbortController();
+    var timer = setTimeout(function(){ ctl.abort(); }, 9000);
+    return fetch(url, {signal: ctl.signal, headers: {'Accept':'application/json'}})
+      .then(function(r){
+        clearTimeout(timer);
+        if(!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      })
+      .then(function(info){
+        if(!info || !info.adaptiveFormats || !info.adaptiveFormats.length) throw new Error('empty');
+        return {info: info, host: host};
+      })
+      .catch(function(e){
+        clearTimeout(timer);
+        if(e && e.name === 'AbortError') throw e;
+        return fetchInfo(id, i+1);
+      });
+  }
+
+  function extract(){
+    var link = cleanLink();
+    if(!link){ input.focus(); return; }
+    lastLink = link;
+    var p = parse(link);
+    if(!p){ showMsg('اللينك مش واضح. الصق لينك الفيديو كامل.', 'err'); return; }
+
+    hideMsg();
+    clearResult();
+
+    if(p.kind !== 'youtube'){
+      renderOther(link, p.kind === 'facebook' ? 'facebook' : (p.host || 'الموقع ده'));
+      return;
+    }
+    if(!p.id){
+      showMsg('اللينك مفيهوش رقم فيديو. افتح الفيديو نفسه وانسخ اللينك من شريط العنوان.', 'err');
+      return;
+    }
+
+    goBtn.disabled = true;
+    showMsg('بنجيب لينكات التحميل…', 'busy');
+
+    fetchInfo(p.id, 0).then(function(res){
+      goBtn.disabled = false;
+      hideMsg();
+      renderYouTube(res.info, p.id, res.host);
+    }).catch(function(){
+      goBtn.disabled = false;
+      hideMsg();
+      renderFailed(link);
+    });
+  }
+
+  goBtn.addEventListener('click', extract);
+  input.addEventListener('keydown', function(e){ if(e.key === 'Enter') extract(); });
+  input.addEventListener('input', function(){ if(lastLink && cleanLink() !== lastLink){ clearResult(); hideMsg(); } });
+
+  // نسخ اللينك (للموبايل)
+  var copyBtn = $('copyBtn'), copied = $('copied');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var v = lastLink || cleanLink();
+      if(!v) return;
+      function done(){
+        copied.classList.add('on');
+        setTimeout(function(){ copied.classList.remove('on'); }, 2600);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(v).then(done, legacy);
+      } else { legacy(); }
+      function legacy(){
+        var t = document.createElement('textarea');
+        t.value = v; t.setAttribute('readonly','');
+        t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); done(); } catch(e) {}
+        document.body.removeChild(t);
+      }
+    });
+  }
+
+  // لينك جاهز: extract.html?u=<لينك الفيديو>
+  try {
+    var q = new URLSearchParams(location.search).get('u');
+    if(q){ input.value = q; extract(); }
+  } catch(e){}
+})();
+</script>
+</body>
+</html>
